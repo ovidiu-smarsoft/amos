@@ -31,7 +31,7 @@
 
 <section id="ro" lang="ro">
 <h2>Politica de confidențialitate a aplicației Amos</h2>
-<p><em>În vigoare de la 15 octombrie 2026</em></p>
+<p><em>În vigoare de la 4 decembrie 2026</em></p>
 
 <p>Aplicația <strong>Amos</strong> („aplicația”) este dezvoltată de <strong>SmarSoft Electronic S.R.L.</strong>,
 Bd. de Centură nr. 17, Calafat, jud. Dolj, România („noi”). Aplicația comunică prin Bluetooth Low Energy cu
@@ -39,7 +39,11 @@ modulul SMARSOFT AMOS-T1 montat în rulotă sau autorulotă și afișează și c
 
 <h3>Pe scurt</h3>
 <p>Aplicația nu are conturi de utilizator, nu afișează reclame, nu folosește servicii de analiză sau de
-urmărire și nu trimite datele dumneavoastră către noi sau către terți. Datele rămân în telefon.</p>
+urmărire și nu trimite datele dumneavoastră către noi. Datele rămân în telefon. Singurele excepții sunt
+<strong>prognoza meteo</strong> și <strong>căutarea punctelor utile</strong>, numai dacă le folosiți: atunci
+locația aproximativă a telefonului este trimisă institutului meteorologic norvegian MET Norway, care întoarce
+prognoza, respectiv serverului de căutare Overpass al asociației Private.coffee, care întoarce punctele din
+OpenStreetMap (detalii mai jos).</p>
 
 <h3>Ce date folosește aplicația și unde rămân</h3>
 <ul>
@@ -51,42 +55,116 @@ urmărire și nu trimite datele dumneavoastră către noi sau către terți. Dat
   <li><strong>Setările</strong> (calibrări, praguri pentru notificări, modul de utilizare, limba, denumirea
     modulului), salvate în telefon.</li>
   <li><strong>Parola Bluetooth a modulului</strong>, salvată criptat în telefon (Android Keystore).</li>
+  <li><strong>Valorile bateriei (opțional)</strong>: dacă adăugați în aplicație un dispozitiv Victron sau o
+    baterie cu Bluetooth, aplicația le citește prin Bluetooth nivelul, curentul, tensiunea și temperatura. Valorile
+    sunt afișate în aplicație, în widget și în notificări și rămân în telefon. Cheia de criptare Victron și parola
+    bateriei, pe care le scrieți dumneavoastră, se salvează criptat în telefon (Android Keystore) și nu intră în
+    copia de rezervă.</li>
+  <li><strong>Senzorii de GPL cu Bluetooth (opțional)</strong>: dacă alegeți pentru o butelie un senzor cu
+    Bluetooth (Mopeka, GOK Senso4s, Truma LevelControl), aplicația îi citește prin Bluetooth nivelul, temperatura,
+    starea bateriei și puterea semnalului. Valorile sunt afișate în aplicație și rămân în telefon, împreună cu
+    adresa Bluetooth a senzorului ales.</li>
+  <li><strong>Panoul Truma iNet X (opțional, funcție experimentală)</strong>: dacă asociați aplicația cu panoul,
+    ea citește prin Bluetooth temperaturile și starea aparatelor Truma și trimite panoului reglajele pe care le
+    alegeți. Valorile și adresa Bluetooth a panoului rămân în telefon; asocierea Bluetooth este păstrată de
+    Android.</li>
   <li><strong>Fișierele de firmware</strong> descărcate pentru modul, salvate în folderul aplicației.</li>
+  <li><strong>Istoricul nivelurilor</strong>: nivelul apei curate, al apei gri și al buteliilor, memorate de
+    telefon la 10 minute cât există legătura cu modulul (aproximativ 40 de zile), pentru estimarea autonomiei
+    („cât mai țin” apa și gazul) și a vechimii apei din rezervor. Rămâne în telefon.</li>
+  <li><strong>Datele uneltelor de pe pagina Instrumente</strong> (opțional, completate de dumneavoastră):
+    listele de verificare, termenele (de exemplu inspecția tehnică și asigurarea, cu datele lor), fișa
+    vehiculului (marca și modelul, numărul de înmatriculare, seria de șasiu, dimensiuni, mase, anvelope, dacă le
+    scrieți), regulile proprii și producția solară pe zile. Rămân în telefon.</li>
+  <li><strong>Numărul de serie al modulului AMOS-T1</strong> (al modulului radio din el), citit la conectare și
+    memorat în telefon, ca aplicația să recunoască modulul și să vă întrebe înainte de a trece pe un alt modul.
+    Nu părăsește telefonul.</li>
+  <li><strong>Rezultatele căutării de puncte utile</strong> (opțional), cu locul aproximativ în care s-a făcut
+    căutarea, păstrate 7 zile în memoria temporară (cache) a aplicației, ca să fie afișate și fără internet.</li>
 </ul>
 
 <h3>Permisiuni</h3>
 <ul>
-  <li><strong>Bluetooth (căutare și conectare)</strong>: pentru a găsi modulul AMOS-T1 și a comunica cu el.
+  <li><strong>Bluetooth (căutare și conectare)</strong>: pentru a găsi modulul AMOS-T1 și a comunica cu el
+    și, dacă le adăugați, pentru a citi dispozitivele Victron, bateriile cu Bluetooth, senzorii de GPL cu
+    Bluetooth și panoul Truma iNet X.
     Aplicația nu folosește Bluetooth pentru a determina locația. Pe Android 11 și mai vechi, sistemul cere
-    permisiunea de locație pentru orice căutare Bluetooth; aplicația nu citește și nu salvează locația.</li>
+    permisiunea de locație pentru orice căutare Bluetooth; pentru căutarea Bluetooth aplicația nu citește și nu
+    salvează locația.</li>
+  <li><strong>Locație aproximativă (opțional)</strong>: cerută numai când atingeți dreptunghiul cu prognoza meteo
+    de pe pagina principală sau butonul „Caută în apropiere” din fereastra „Puncte utile”, doar pentru acestea,
+    doar cât aplicația este deschisă (nu în fundal). Refuzul ei nu afectează celelalte funcții.</li>
   <li><strong>Serviciu în prim-plan (dispozitiv conectat)</strong> și <strong>notificări</strong>: pentru a
-    păstra legătura cu modulul și a afișa alertele (baterie descărcată, îngheț, apă gri plină, modul pierdut)
-    și cu ecranul stins. Notificările sunt generate local, în telefon.</li>
-  <li><strong>Internet</strong>: folosit doar când apăsați „Descarcă firmware”, pentru a descărca firmware-ul
-    modulului de pe GitHub (github.com). Aplicația nu trimite date personale; GitHub poate înregistra adresa
-    IP a cererii, conform propriei politici de confidențialitate.</li>
+    păstra legătura cu modulul și a afișa alertele (baterie descărcată, îngheț, apă gri plină, modul pierdut,
+    rezervor aproape plin, regulile dumneavoastră) și cu ecranul stins. Notificările sunt generate local, în
+    telefon.</li>
+  <li><strong>Pornire la deschiderea telefonului</strong>: după o repornire a telefonului, aplicația
+    reprogramează verificarea zilnică a termenelor, ca notificările lor să vină la timp. Nu trimite nimic.</li>
+  <li><strong>Internet</strong>: folosit când apăsați „Descarcă firmware”, pentru a descărca firmware-ul
+    modulului de pe GitHub (github.com) - aplicația nu trimite date personale; GitHub poate înregistra adresa
+    IP a cererii, conform propriei politici de confidențialitate -, pentru prognoza meteo, dacă o porniți, și
+    pentru căutarea punctelor utile, dacă o folosiți (vezi mai jos).</li>
   <li><strong>Vibrații</strong>: semnal la conectare și în asistentul de calare.</li>
 </ul>
 
-<h3>Actualizările aplicației</h3>
+<h3>Prognoza meteo (opțional)</h3>
+<p>Pe pagina principală, un dreptunghi poate arăta prognoza meteo pentru locul în care se află telefonul. Ea
+pornește numai când îl atingeți și acordați permisiunea de locație aproximativă. Aplicația cere apoi prognoza
+direct de la <strong>MET Norway</strong> (Institutul meteorologic norvegian, api.met.no) și îi trimite doar
+coordonatele aproximative ale telefonului, rotunjite la 0,01° (aproximativ 1 km), împreună cu numele și versiunea
+aplicației; ca la orice cerere pe internet, MET Norway primește și adresa IP, pe care o tratează conform propriei
+politici de confidențialitate (met.no). Cererile se fac numai cât aplicația este deschisă și numai când prognoza
+memorată a expirat; noi nu primim aceste date. Numele localității este aflat de serviciul de geocodare al
+telefonului (Android). Ultima prognoză, cu coordonatele ei aproximative, se memorează în telefon, ca să fie
+afișată și fără internet. Butonul „Oprește prognoza” din fereastra prognozei o oprește și șterge din telefon
+locația și prognoza memorate.</p>
+
+<h3>Punctele utile (opțional)</h3>
+<p>Fereastra „Puncte utile” (pagina Instrumente) arată stațiile de golire, locurile cu apă, stațiile GPL și
+campingurile din apropiere. Căutarea pornește numai când apăsați „Caută în apropiere” și acordați permisiunea
+de locație aproximativă; după aceea, la deschiderea ferestrei, căutarea se reface singură doar dacă rezultatul
+memorat este mai vechi de 7 zile sau dacă telefonul s-a mutat cu peste 5 km. Aplicația trimite cererea direct
+serverului de căutare <strong>Overpass</strong> al asociației <strong>Private.coffee</strong> (Austria,
+overpass.private.coffee), cu datele <strong>OpenStreetMap</strong>, și îi trimite doar coordonatele aproximative
+ale telefonului, rotunjite la 0,01° (aproximativ 1 km), raza căutării și categoria aleasă, împreună cu numele și
+versiunea aplicației; ca la orice cerere pe internet, serverul primește și adresa IP, pe care o tratează conform
+propriei politici (private.coffee). Noi nu primim aceste date. Butonul „Navighează” deschide punctul ales în
+aplicația de hărți a telefonului, care îl tratează conform propriei politici. Datele punctelor sunt
+© colaboratorii OpenStreetMap, sub licența ODbL.</p>
+
+<h3>Actualizările și evaluarea aplicației</h3>
 <p>Când deschideți aplicația, aceasta întreabă aplicația Google Play din telefon dacă există o versiune nouă
 (biblioteca Google Play In-App Updates). Pentru aceasta, Google Play folosește informații despre dispozitiv și
 versiunea aplicației instalate, conform politicii de confidențialitate Google. Noi nu primim aceste date.</p>
+<p>După câteva săptămâni de folosire, aplicația poate afișa, cel mult o dată la câteva luni, fereastra de
+evaluare a Google Play (biblioteca Google Play In-App Review). Nota și textul recenziei le introduceți direct în
+Google Play, sub termenii Google Play; aplicația nu le primește și nu le stochează.</p>
+<p>Adresa Bluetooth a modulului AMOS-T1 la care v-ați conectat se memorează în telefon, ca aplicația să
+recunoască modulul dumneavoastră și să nu se conecteze la alt modul cu același nume. Ea nu părăsește telefonul.</p>
 
 <h3>Raportul de diagnoză (numai la cererea dumneavoastră)</h3>
 <p>Pe pagina „Diagnoză”, butonul „Trimite raport” pregătește un e-mail către adresa noastră de suport
 (ovidiu@smarsoft.ro), cu raportul tehnic al legăturii și al senzorilor și jurnalul senzorilor (CSV), în
-aplicația de e-mail aleasă de dumneavoastră. E-mailul pleacă numai dacă îl trimiteți dumneavoastră. Dacă îl
+aplicația de e-mail aleasă de dumneavoastră. Raportul cuprinde și starea dispozitivelor Bluetooth adăugate
+(baterie, senzori de GPL, panou Truma), fără cheile și parolele lor. Ecranul Truma are un buton „Trimite
+raportul”, care pregătește la fel un e-mail cu raportul legăturii cu panoul. E-mailul pleacă numai dacă îl
+trimiteți dumneavoastră. Dacă îl
 trimiteți, folosim aceste date doar pentru asistență tehnică, le păstrăm cât este necesar pentru rezolvarea
 solicitării și nu le transmitem terților.</p>
 
 <h3>Copia de rezervă Android</h3>
-<p>Dacă ați activat copia de rezervă în telefon, Android poate include setările aplicației în copia de
-rezervă a contului dumneavoastră Google, conform setărilor sistemului. Noi nu avem acces la această copie.</p>
+<p>Dacă ați activat copia de rezervă în telefon, Android poate include în copia de rezervă a contului
+dumneavoastră Google, conform setărilor sistemului, setările aplicației, jurnalul senzorilor, istoricul
+nivelurilor și datele uneltelor de pe pagina Instrumente (liste, termene, fișa vehiculului, reguli), ca ele să
+se refacă la instalarea aplicației pe un telefon nou. Parola modulului, cheile Victron și parolele bateriilor nu
+intră în copie. Aplicația ține aceste date sub 25 MB, păstrând cele mai noi înregistrări din jurnal. Noi nu avem
+acces la această copie.</p>
 
 <h3>Ștergerea datelor</h3>
 <p>Toate datele aplicației se șterg la dezinstalare sau din Setări &gt; Aplicații &gt; Amos &gt; Stocare &gt;
-Ștergeți datele. Pentru ștergerea unui raport de diagnoză trimis pe e-mail, scrieți-ne la ovidiu@smarsoft.ro.</p>
+Ștergeți datele; locația și prognoza meteo memorate se șterg și cu „Oprește prognoza”, iar rezultatele căutării
+de puncte utile și cu „Goliți memoria cache”. Pentru ștergerea unui
+raport de diagnoză trimis pe e-mail, scrieți-ne la ovidiu@smarsoft.ro.</p>
 
 <h3>Copii</h3>
 <p>Aplicația nu se adresează copiilor sub 16 ani și nu colectează cu bună știință date despre copii.</p>
@@ -108,7 +186,7 @@ E-mail: <a href="mailto:ovidiu@smarsoft.ro">ovidiu@smarsoft.ro</a> · Web:
 
 <section id="en" lang="en">
 <h2>Amos App Privacy Policy</h2>
-<p><em>Effective 15 October 2026</em></p>
+<p><em>Effective 4 December 2026</em></p>
 
 <p>The <strong>Amos</strong> app (“the app”) is developed by <strong>SmarSoft Electronic S.R.L.</strong>,
 Bd. de Centură nr. 17, Calafat, Dolj County, Romania (“we”). The app communicates over Bluetooth Low Energy
@@ -117,7 +195,11 @@ parameters.</p>
 
 <h3>In short</h3>
 <p>The app has no user accounts, shows no ads, uses no analytics or tracking services and does not send
-your data to us or to third parties. Your data stays on your phone.</p>
+your data to us. Your data stays on your phone. The only exceptions are the <strong>weather forecast</strong>
+and the <strong>search for useful places</strong>, and only if you use them: the phone's approximate location is
+then sent to the Norwegian Meteorological Institute, MET Norway, which returns the forecast, or to the Overpass
+search server of the Private.coffee association, which returns the places from OpenStreetMap (details
+below).</p>
 
 <h3>What data the app uses and where it stays</h3>
 <ul>
@@ -129,42 +211,115 @@ your data to us or to third parties. Your data stays on your phone.</p>
   <li><strong>Settings</strong> (calibration, notification thresholds, usage mode, language, module name),
     stored on the phone.</li>
   <li><strong>The module's Bluetooth password</strong>, stored encrypted on the phone (Android Keystore).</li>
+  <li><strong>Battery values (optional)</strong>: if you add a Victron device or a Bluetooth battery in the
+    app, the app reads its level, current, voltage and temperature over Bluetooth. The values are shown in the
+    app, the widget and notifications, and stay on the phone. The Victron encryption key and the battery
+    password, which you enter yourself, are stored encrypted on the phone (Android Keystore) and are not
+    included in the backup.</li>
+  <li><strong>Bluetooth LPG sensors (optional)</strong>: if you choose a Bluetooth sensor for a gas cylinder
+    (Mopeka, GOK Senso4s, Truma LevelControl), the app reads its level, temperature, battery state and signal
+    strength over Bluetooth. The values are shown in the app and stay on the phone, together with the Bluetooth
+    address of the sensor you chose.</li>
+  <li><strong>Truma iNet X panel (optional, experimental feature)</strong>: if you pair the app with the panel,
+    it reads the temperatures and the state of the Truma appliances over Bluetooth and sends the panel the
+    settings you choose. The values and the panel's Bluetooth address stay on the phone; the Bluetooth pairing
+    is kept by Android.</li>
   <li><strong>Firmware files</strong> downloaded for the module, saved in the app's folder.</li>
+  <li><strong>Level history</strong>: the fresh water, grey water and gas cylinder levels, stored by the phone
+    every 10 minutes while it is connected to the module (about 40 days), to estimate the autonomy (how long the
+    water and gas will last) and the age of the water in the tank. It stays on the phone.</li>
+  <li><strong>Data of the tools on the Tools page</strong> (optional, entered by you): checklists, due dates
+    (for example the technical inspection and the insurance, with their dates), the vehicle sheet (make and
+    model, registration number, chassis number, dimensions, masses, tyres, if you enter them), your own rules and
+    the solar yield per day. They stay on the phone.</li>
+  <li><strong>The serial number of the AMOS-T1 module</strong> (of its radio module), read on connection and
+    stored on the phone, so that the app recognizes the module and asks you before switching to another module.
+    It never leaves the phone.</li>
+  <li><strong>Results of the search for useful places</strong> (optional), with the approximate location where the
+    search was made, kept for 7 days in the app's temporary storage (cache), so that they are shown without
+    internet too.</li>
 </ul>
 
 <h3>Permissions</h3>
 <ul>
-  <li><strong>Bluetooth (scan and connect)</strong>: to find the AMOS-T1 module and communicate with it.
+  <li><strong>Bluetooth (scan and connect)</strong>: to find the AMOS-T1 module and communicate with it
+    and, if you add them, to read Victron devices, Bluetooth batteries, Bluetooth LPG sensors and the Truma
+    iNet X panel.
     The app does not use Bluetooth to determine location. On Android 11 and older, the system requires the
-    location permission for any Bluetooth scan; the app does not read or store location.</li>
+    location permission for any Bluetooth scan; the app does not read or store location for the Bluetooth
+    scan.</li>
+  <li><strong>Approximate location (optional)</strong>: requested only when you tap the weather forecast box on
+    the main page or the “Search nearby” button in the “Useful places” window, only for these, only while the app
+    is open (never in the background). Refusing it does not affect the other features.</li>
   <li><strong>Foreground service (connected device)</strong> and <strong>notifications</strong>: to keep the
-    connection to the module and show alerts (low battery, frost, grey water full, module lost) even with
-    the screen off. Notifications are generated locally on the phone.</li>
-  <li><strong>Internet</strong>: used only when you tap “Download firmware”, to download the module's
-    firmware from GitHub (github.com). The app sends no personal data; GitHub may log the request's IP
-    address under its own privacy policy.</li>
+    connection to the module and show alerts (low battery, frost, grey water full, module lost, tank nearly full,
+    your own rules) even with the screen off. Notifications are generated locally on the phone.</li>
+  <li><strong>Start at phone boot</strong>: after the phone restarts, the app reschedules the daily check of the
+    due dates, so that their notifications arrive on time. It sends nothing.</li>
+  <li><strong>Internet</strong>: used when you tap “Download firmware”, to download the module's firmware
+    from GitHub (github.com) - the app sends no personal data; GitHub may log the request's IP address under
+    its own privacy policy -, for the weather forecast, if you turn it on, and for the search for useful places,
+    if you use it (see below).</li>
   <li><strong>Vibration</strong>: a signal on connection and in the levelling assistant.</li>
 </ul>
 
-<h3>App updates</h3>
+<h3>Weather forecast (optional)</h3>
+<p>On the main page, a box can show the weather forecast for the place where the phone is. It is turned on only
+when you tap it and grant the approximate location permission. The app then requests the forecast directly
+from <strong>MET Norway</strong> (the Norwegian Meteorological Institute, api.met.no) and sends it only the
+phone's approximate coordinates, rounded to 0.01° (about 1 km), together with the app's name and version; as
+with any internet request, MET Norway also receives the IP address, which it handles under its own privacy
+policy (met.no). Requests are made only while the app is open and only when the stored forecast has expired;
+we do not receive this data. The name of the locality is obtained from the phone's own geocoding service
+(Android). The last forecast, with its approximate coordinates, is stored on the phone so that it can be shown
+without internet. The “Turn off the forecast” button in the forecast window turns it off and deletes the stored
+location and forecast from the phone.</p>
+
+<h3>Useful places (optional)</h3>
+<p>The “Useful places” window (Tools page) shows the dump stations, water points, LPG stations and campsites
+nearby. The search starts only when you tap “Search nearby” and grant the approximate location permission;
+after that, when the window is opened, the search is repeated automatically only if the stored result is older
+than 7 days or the phone has moved more than 5 km. The app sends the request directly to the
+<strong>Overpass</strong> search server of the <strong>Private.coffee</strong> association (Austria,
+overpass.private.coffee), with <strong>OpenStreetMap</strong> data, and sends it only the phone's approximate
+coordinates, rounded to 0.01° (about 1 km), the search radius and the chosen category, together with the app's
+name and version; as with any internet request, the server also receives the IP address, which it handles under
+its own policy (private.coffee). We do not receive this data. The “Navigate” button opens the chosen place in the
+phone's maps app, which handles it under its own policy. The place data is © OpenStreetMap contributors, under
+the ODbL licence.</p>
+
+<h3>App updates and rating</h3>
 <p>When you open the app, it asks the Google Play app on your phone whether a new version is available (Google
 Play In-App Updates library). To do so, Google Play uses information about the device and the installed app
 version, under Google's privacy policy. We do not receive this data.</p>
+<p>After a few weeks of use, the app may show, at most once every few months, the Google Play rating dialog
+(Google Play In-App Review library). You enter the rating and review text directly in Google Play, under the
+Google Play terms; the app does not receive or store them.</p>
+<p>The Bluetooth address of the AMOS-T1 module you connected to is stored on your phone, so that the app
+recognizes your module and does not connect to another module with the same name. It never leaves the phone.</p>
 
 <h3>Diagnostic report (only on your request)</h3>
 <p>On the “Diagnostics” page, the “Send report” button prepares an e-mail to our support address
 (ovidiu@smarsoft.ro) with the technical report of the connection and sensors and the sensor log (CSV), in
-the e-mail app of your choice. The e-mail is sent only if you send it. If you do, we use this data only for
+the e-mail app of your choice. The report also includes the state of the Bluetooth devices you added (battery,
+LPG sensors, Truma panel), without their keys and passwords. The Truma screen has a “Send the report” button
+that prepares, in the same way, an e-mail with the report of the link to the panel. The e-mail is sent only if
+you send it. If you do, we use this data only for
 technical support, keep it only as long as needed to handle your request, and do not share it with third
 parties.</p>
 
 <h3>Android backup</h3>
-<p>If you have enabled backup on your phone, Android may include the app's settings in your Google account
-backup, according to the system settings. We have no access to this backup.</p>
+<p>If you have enabled backup on your phone, Android may include in your Google account backup, according to
+the system settings, the app's settings, the sensor log, the level history and the data of the tools on the Tools
+page (lists, due dates, vehicle sheet, rules), so that they are restored when the app is installed on a new phone.
+The module password, the Victron keys and the battery passwords are not included in the backup. The app keeps this
+data under 25 MB, keeping the newest log records. We have no access to this backup.</p>
 
 <h3>Deleting data</h3>
 <p>All app data is deleted when you uninstall the app or from Settings &gt; Apps &gt; Amos &gt; Storage &gt;
-Clear data. To have a diagnostic report you e-mailed to us deleted, write to ovidiu@smarsoft.ro.</p>
+Clear data; the stored weather location and forecast are also deleted with “Turn off the forecast”, and the
+results of the search for useful places with “Clear cache”. To have a
+diagnostic report you e-mailed to us deleted, write to ovidiu@smarsoft.ro.</p>
 
 <h3>Children</h3>
 <p>The app is not directed to children under 16 and does not knowingly collect data about children.</p>
