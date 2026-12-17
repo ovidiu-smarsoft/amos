@@ -31,7 +31,7 @@
 
 <section id="ro" lang="ro">
 <h2>Politica de confidențialitate a aplicației Amos</h2>
-<p><em>În vigoare de la 4 decembrie 2026</em></p>
+<p><em>În vigoare de la 17 decembrie 2026</em></p>
 
 <p>Aplicația <strong>Amos</strong> („aplicația”) este dezvoltată de <strong>SmarSoft Electronic S.R.L.</strong>,
 Bd. de Centură nr. 17, Calafat, jud. Dolj, România („noi”). Aplicația comunică prin Bluetooth Low Energy cu
@@ -48,7 +48,7 @@ OpenStreetMap (detalii mai jos).</p>
 <h3>Ce date folosește aplicația și unde rămân</h3>
 <ul>
   <li><strong>Valorile primite de la modulul AMOS-T1</strong> (nivelul apei curate și al apei gri, nivelul
-    GPL, tensiunea bateriei, temperaturile, înclinarea, starea pompei, a încălzirii și a electrovalvei).
+    GPL, tensiunea bateriei, temperaturile, înclinarea, starea pompei, a încălzirii și a servovanei).
     Sunt afișate în aplicație, în widget și în notificări și rămân în telefon.</li>
   <li><strong>Jurnalul senzorilor</strong> descărcat din modul, salvat ca fișier CSV în folderul aplicației
     din telefon.</li>
@@ -68,6 +68,10 @@ OpenStreetMap (detalii mai jos).</p>
     ea citește prin Bluetooth temperaturile și starea aparatelor Truma și trimite panoului reglajele pe care le
     alegeți. Valorile și adresa Bluetooth a panoului rămân în telefon; asocierea Bluetooth este păstrată de
     Android.</li>
+  <li><strong>Senzorii de presiune a anvelopelor (opțional)</strong>: dacă alegeți vehiculul în „Anvelope (TPMS)”,
+    aplicația citește prin Bluetooth presiunea, temperatura și starea bateriei senzorilor TPMS din apropiere și le
+    arată pe cei aleși de dumneavoastră pentru fiecare roată. Valorile, intervalele și adresele Bluetooth ale
+    senzorilor aleși rămân în telefon.</li>
   <li><strong>Fișierele de firmware</strong> descărcate pentru modul, salvate în folderul aplicației.</li>
   <li><strong>Istoricul nivelurilor</strong>: nivelul apei curate, al apei gri și al buteliilor, memorate de
     telefon la 10 minute cât există legătura cu modulul (aproximativ 40 de zile), pentru estimarea autonomiei
@@ -87,7 +91,7 @@ OpenStreetMap (detalii mai jos).</p>
 <ul>
   <li><strong>Bluetooth (căutare și conectare)</strong>: pentru a găsi modulul AMOS-T1 și a comunica cu el
     și, dacă le adăugați, pentru a citi dispozitivele Victron, bateriile cu Bluetooth, senzorii de GPL cu
-    Bluetooth și panoul Truma iNet X.
+    Bluetooth, panoul Truma iNet X și senzorii de presiune a anvelopelor (TPMS).
     Aplicația nu folosește Bluetooth pentru a determina locația. Pe Android 11 și mai vechi, sistemul cere
     permisiunea de locație pentru orice căutare Bluetooth; pentru căutarea Bluetooth aplicația nu citește și nu
     salvează locația.</li>
@@ -96,8 +100,9 @@ OpenStreetMap (detalii mai jos).</p>
     doar cât aplicația este deschisă (nu în fundal). Refuzul ei nu afectează celelalte funcții.</li>
   <li><strong>Serviciu în prim-plan (dispozitiv conectat)</strong> și <strong>notificări</strong>: pentru a
     păstra legătura cu modulul și a afișa alertele (baterie descărcată, îngheț, apă gri plină, modul pierdut,
-    rezervor aproape plin, regulile dumneavoastră) și cu ecranul stins. Notificările sunt generate local, în
-    telefon.</li>
+    rezervor aproape plin, alarma anvelopelor, regulile dumneavoastră) și cu ecranul stins. Fără modul, dacă ați
+    ales dispozitive Bluetooth (anvelope, baterie, butelii, Truma), același serviciu le citește și cu ecranul stins;
+    se poate opri din „Aranjare dale”. Notificările sunt generate local, în telefon.</li>
   <li><strong>Pornire la deschiderea telefonului</strong>: după o repornire a telefonului, aplicația
     reprogramează verificarea zilnică a termenelor, ca notificările lor să vină la timp. Nu trimite nimic.</li>
   <li><strong>Internet</strong>: folosit când apăsați „Descarcă firmware”, pentru a descărca firmware-ul
@@ -144,7 +149,7 @@ recunoască modulul dumneavoastră și să nu se conecteze la alt modul cu acela
 
 <h3>Raportul de diagnoză (numai la cererea dumneavoastră)</h3>
 <p>Pe pagina „Diagnoză”, butonul „Trimite raport” pregătește un e-mail către adresa noastră de suport
-(ovidiu@smarsoft.ro), cu raportul tehnic al legăturii și al senzorilor și jurnalul senzorilor (CSV), în
+(office@smarsoft.ro), cu raportul tehnic al legăturii și al senzorilor și jurnalul senzorilor (CSV), în
 aplicația de e-mail aleasă de dumneavoastră. Raportul cuprinde și starea dispozitivelor Bluetooth adăugate
 (baterie, senzori de GPL, panou Truma), fără cheile și parolele lor. Ecranul Truma are un buton „Trimite
 raportul”, care pregătește la fel un e-mail cu raportul legăturii cu panoul. E-mailul pleacă numai dacă îl
@@ -164,7 +169,7 @@ acces la această copie.</p>
 <p>Toate datele aplicației se șterg la dezinstalare sau din Setări &gt; Aplicații &gt; Amos &gt; Stocare &gt;
 Ștergeți datele; locația și prognoza meteo memorate se șterg și cu „Oprește prognoza”, iar rezultatele căutării
 de puncte utile și cu „Goliți memoria cache”. Pentru ștergerea unui
-raport de diagnoză trimis pe e-mail, scrieți-ne la ovidiu@smarsoft.ro.</p>
+raport de diagnoză trimis pe e-mail, scrieți-ne la office@smarsoft.ro.</p>
 
 <h3>Copii</h3>
 <p>Aplicația nu se adresează copiilor sub 16 ani și nu colectează cu bună știință date despre copii.</p>
@@ -180,13 +185,14 @@ intrării în vigoare.</p>
 
 <h3>Contact</h3>
 <p>SmarSoft Electronic S.R.L., Bd. de Centură nr. 17, Calafat, jud. Dolj, România<br>
-E-mail: <a href="mailto:ovidiu@smarsoft.ro">ovidiu@smarsoft.ro</a> · Web:
+E-mail: <a href="mailto:office@smarsoft.ro">office@smarsoft.ro</a> · Telefon:
+<a href="tel:+40724544515">+4.0724.544.515</a> · Web:
 <a href="https://www.smarsoft.ro">www.smarsoft.ro</a></p>
 </section>
 
 <section id="en" lang="en">
 <h2>Amos App Privacy Policy</h2>
-<p><em>Effective 4 December 2026</em></p>
+<p><em>Effective 17 December 2026</em></p>
 
 <p>The <strong>Amos</strong> app (“the app”) is developed by <strong>SmarSoft Electronic S.R.L.</strong>,
 Bd. de Centură nr. 17, Calafat, Dolj County, Romania (“we”). The app communicates over Bluetooth Low Energy
@@ -216,7 +222,7 @@ below).</p>
     app, the widget and notifications, and stay on the phone. The Victron encryption key and the battery
     password, which you enter yourself, are stored encrypted on the phone (Android Keystore) and are not
     included in the backup.</li>
-  <li><strong>Bluetooth LPG sensors (optional)</strong>: if you choose a Bluetooth sensor for a gas cylinder
+  <li><strong>Bluetooth LPG sensors (optional)</strong>: if you choose a Bluetooth sensor for a gas bottle
     (Mopeka, GOK Senso4s, Truma LevelControl), the app reads its level, temperature, battery state and signal
     strength over Bluetooth. The values are shown in the app and stay on the phone, together with the Bluetooth
     address of the sensor you chose.</li>
@@ -224,8 +230,12 @@ below).</p>
     it reads the temperatures and the state of the Truma appliances over Bluetooth and sends the panel the
     settings you choose. The values and the panel's Bluetooth address stay on the phone; the Bluetooth pairing
     is kept by Android.</li>
+  <li><strong>Tyre pressure sensors (optional)</strong>: if you choose the vehicle in “Tyres (TPMS)”, the app
+    reads over Bluetooth the pressure, temperature and battery state of the TPMS sensors nearby and shows the ones
+    you have assigned to each wheel. The values, the ranges and the Bluetooth addresses of the chosen sensors stay
+    on the phone.</li>
   <li><strong>Firmware files</strong> downloaded for the module, saved in the app's folder.</li>
-  <li><strong>Level history</strong>: the fresh water, grey water and gas cylinder levels, stored by the phone
+  <li><strong>Level history</strong>: the fresh water, grey water and gas bottle levels, stored by the phone
     every 10 minutes while it is connected to the module (about 40 days), to estimate the autonomy (how long the
     water and gas will last) and the age of the water in the tank. It stays on the phone.</li>
   <li><strong>Data of the tools on the Tools page</strong> (optional, entered by you): checklists, due dates
@@ -243,8 +253,8 @@ below).</p>
 <h3>Permissions</h3>
 <ul>
   <li><strong>Bluetooth (scan and connect)</strong>: to find the AMOS-T1 module and communicate with it
-    and, if you add them, to read Victron devices, Bluetooth batteries, Bluetooth LPG sensors and the Truma
-    iNet X panel.
+    and, if you add them, to read Victron devices, Bluetooth batteries, Bluetooth LPG sensors, the Truma
+    iNet X panel and tyre pressure (TPMS) sensors.
     The app does not use Bluetooth to determine location. On Android 11 and older, the system requires the
     location permission for any Bluetooth scan; the app does not read or store location for the Bluetooth
     scan.</li>
@@ -253,7 +263,9 @@ below).</p>
     is open (never in the background). Refusing it does not affect the other features.</li>
   <li><strong>Foreground service (connected device)</strong> and <strong>notifications</strong>: to keep the
     connection to the module and show alerts (low battery, frost, grey water full, module lost, tank nearly full,
-    your own rules) even with the screen off. Notifications are generated locally on the phone.</li>
+    tyre alarm, your own rules) even with the screen off. Without the module, if you have chosen Bluetooth devices
+    (tyres, battery, gas bottles, Truma), the same service reads them even with the screen off; this can be turned
+    off in “Arrange tiles”. Notifications are generated locally on the phone.</li>
   <li><strong>Start at phone boot</strong>: after the phone restarts, the app reschedules the daily check of the
     due dates, so that their notifications arrive on time. It sends nothing.</li>
   <li><strong>Internet</strong>: used when you tap “Download firmware”, to download the module's firmware
@@ -300,7 +312,7 @@ recognizes your module and does not connect to another module with the same name
 
 <h3>Diagnostic report (only on your request)</h3>
 <p>On the “Diagnostics” page, the “Send report” button prepares an e-mail to our support address
-(ovidiu@smarsoft.ro) with the technical report of the connection and sensors and the sensor log (CSV), in
+(office@smarsoft.ro) with the technical report of the connection and sensors and the sensor log (CSV), in
 the e-mail app of your choice. The report also includes the state of the Bluetooth devices you added (battery,
 LPG sensors, Truma panel), without their keys and passwords. The Truma screen has a “Send the report” button
 that prepares, in the same way, an e-mail with the report of the link to the panel. The e-mail is sent only if
@@ -319,7 +331,7 @@ data under 25 MB, keeping the newest log records. We have no access to this back
 <p>All app data is deleted when you uninstall the app or from Settings &gt; Apps &gt; Amos &gt; Storage &gt;
 Clear data; the stored weather location and forecast are also deleted with “Turn off the forecast”, and the
 results of the search for useful places with “Clear cache”. To have a
-diagnostic report you e-mailed to us deleted, write to ovidiu@smarsoft.ro.</p>
+diagnostic report you e-mailed to us deleted, write to office@smarsoft.ro.</p>
 
 <h3>Children</h3>
 <p>The app is not directed to children under 16 and does not knowingly collect data about children.</p>
@@ -335,7 +347,8 @@ date.</p>
 
 <h3>Contact</h3>
 <p>SmarSoft Electronic S.R.L., Bd. de Centură nr. 17, Calafat, Dolj County, Romania<br>
-E-mail: <a href="mailto:ovidiu@smarsoft.ro">ovidiu@smarsoft.ro</a> · Web:
+E-mail: <a href="mailto:office@smarsoft.ro">office@smarsoft.ro</a> · Phone:
+<a href="tel:+40724544515">+4.0724.544.515</a> · Web:
 <a href="https://www.smarsoft.ro">www.smarsoft.ro</a></p>
 </section>
 </main>
